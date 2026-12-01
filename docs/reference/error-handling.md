@@ -14,7 +14,7 @@ Everything this package throws while talking to Iminify extends `IminifyExceptio
 | `ConflictException` | 409: the record isn't in a state that allows this, such as a download before it has finished |
 | `PayloadTooLargeException` | 413 |
 | `ValidationException` | 422: a field was refused |
-| `RateLimitedException` | 429: too many requests or compressions this minute |
+| `RateLimitedException` | 429: too many requests or compressions this minute, or an upload group that would put more files into processing at once than the service takes, with a `Retry-After` of 30 seconds |
 | `DailyLimitReachedException` | 429: the day's allowance is spent |
 | `ServerException` | 500 and up |
 | `ApiException` | Any other refusal |
